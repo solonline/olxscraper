@@ -1,0 +1,9 @@
+token/
+tokens/
+*.json
+*.exe
+*.zip
+.env
+target/
+.idea/
+.vscode/

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVs Recebidos</title>
+    <script>
+        // Aguarda 1 hora (3600000 milissegundos) e redireciona para /cvs
+        setTimeout(function() {
+            window.location.href = "http://localhost:8080/cvs";
+        }, 3600000); // 1 hora em milissegundos
+    </script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background-color: #36c8be;">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <img src="https://solonline.pt/conecta/lg.png" alt="OLX Scraper Logo" style="height: 40px;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active text-white fw-bold" href="/">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/emails">Emails</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/cvs">CVs</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/logs">Logs</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- CVs Page Content -->
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h1 class="display-5">CVs Recebidos</h1>
+        <p class="lead">Lista de CVs enviados pelos candidatos</p>
+        <a href="/cvs/downloadAll" class="btn btn-success btn-lg">
+            <i class="bi bi-download"></i> Descarregar Todos os CVs
+        </a>
+    </div>
+
+    <!-- Cards de CVs -->
+    <div class="row g-4">
+        <!-- Exibindo os CVs dinamicamente -->
+        <div class="col-md-4" th:each="cv : ${cvs}">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${cv.jobTitle}">Nome do Cargo</h5>
+                    <h5 class="card-title" th:text="${cv.zoneCandidate}">Zona do Candidato</h5>
+                    <h5 class="card-title" th:text="${cv.candidateName}">Nome do Candidato</h5>
+                    <p class="card-text">
+                        <strong>Email:</strong> <span th:text="${cv.candidateEmail}"></span><br>
+                        <strong>Data de Envio:</strong> <span th:text="${cv.sentDate}"></span>
+                        <strong>Telemóvel:</strong> <span th:text="${cv.phoneNumber}"></span>
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>CV:</strong> <span th:text="${cv.link}"></span><br>
+                        <a th:href="${cv.link}" class="btn btn-primary" target="_blank">
+                            <i class="bi bi-download"></i> Descarregar CV
+                        </a>
+                        <span th:class="'badge ' + (${cv.processed} ? 'bg-success' : 'bg-danger')"
+                              th:text="${cv.processed} ? 'Processado' : 'Não Processado'"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</body>
+</html>
+

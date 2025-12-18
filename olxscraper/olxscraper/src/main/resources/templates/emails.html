@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emails</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background-color: #36c8be;">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <img src="https://solonline.pt/conecta/lg.png" alt="OLX Scraper Logo" style="height: 40px;">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active text-white fw-bold" href="/">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/emails">Emails</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/cvs">CVs</a></li>
+                <li class="nav-item"><a class="nav-link text-white fw-bold" href="/logs">Logs</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Emails Page Content -->
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h1 class="display-5">Emails Recebidos</h1>
+        <p class="lead">Lista de emails recebidos e processados</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Remetente</th>
+                <th scope="col">Destinatário</th>
+                <th scope="col">Data de Recebimento</th>
+                <th scope="col">Assunto</th>
+                <th scope="col">Link</th>
+                <th scope="col">Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Exibindo dados dinâmicos dos emails -->
+            <tr th:each="email : ${emails}">
+                <td th:text="${email.id}"></td>
+                <td th:text="${email.sender}"></td>
+                <td th:text="${email.recipient}"></td>
+                <td th:text="${email.receivedDate}"></td>
+                <td th:text="${email.subject}"></td>
+                <td>
+                    <!-- Exibe o link, se houver -->
+                    <a th:href="${email.link}" target="_blank" th:text="${email.link != null ? 'Ver CV' : 'Sem link'}"></a>
+                </td>
+                <td>
+                    <!-- Exibe o status do email -->
+                    <span th:class="'badge ' + (${email.status == 'Processado'} ? 'bg-success' : 'bg-danger')"
+                          th:text="${email.status}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLX Scraper Dashboard</title>
+  <script>
+    // Aguarda 5 segundos (5000 milissegundos) e redireciona para /cvs
+    setTimeout(function() {
+      window.location.href = "http://localhost:8080/cvs";
+    }, 5000);
+  </script>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .card {
+      min-height: 200px; /* altura mínima dos cards */
+    }
+    .card .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* centraliza o texto verticalmente */
+      align-items: center; /* centraliza o texto horizontalmente */
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg" style="background-color: #36c8be;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="https://solonline.pt/conecta/lg.png" alt="OLX Scraper Logo" style="height: 40px;">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active text-white fw-bold" href="/">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-bold" href="/emails">Emails</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-bold" href="/cvs">CVs</a></li>
+        <li class="nav-item"><a class="nav-link text-white fw-bold" href="/logs">Logs</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="container my-5">
+  <div class="text-center mb-4">
+    <h1 class="display-4">Dashboard</h1>
+    <p class="lead">Monitoramento do Sistema</p>
+  </div>
+
+  <!-- Cards -->
+  <div class="row text-center">
+    <!-- Card 1: Status -->
+    <div class="col-md-4">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Status do Sistema</h5>
+          <p class="card-text">
+            <strong>Status:</strong> <span th:text="${status}">Online</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Emails -->
+    <div class="col-md-4">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Emails</h5>
+          <p class="card-text">
+            <strong>Recebidos:</strong> <span th:text="${emailsReceived}">0</span><br>
+            <strong>Processados:</strong> <span th:text="${emailsProcessed}">0</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: CVs -->
+    <div class="col-md-4">
+      <div class="card text-white bg-info mb-3">
+        <div class="card-body">
+          <h5 class="card-title">CVs Extraídos</h5>
+          <p class="card-text">
+            <strong>Total:</strong> <span th:text="${cvsExtracted}">0</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
